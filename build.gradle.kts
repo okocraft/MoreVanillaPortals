@@ -1,41 +1,16 @@
 plugins {
-    `java-library`
+    alias(libs.plugins.paperPlugin)
 }
 
 group = "net.okocraft.morevanillaportals"
-version = "1.7"
-
-val mcVersion = libs.versions.paper.get().replaceAfter(".build", "").removeSuffix(".build")
-val fullVersion = "${version}-mc${mcVersion}"
+// The version of the jar and of plugin.yml carries the Minecraft version it is built for.
+version = "1.7-mc${libs.versions.paper.get().replaceAfter(".build", "").removeSuffix(".build")}"
 
 repositories {
     mavenCentral()
-    maven("https://repo.papermc.io/repository/maven-public/")
 }
 
-dependencies {
-    compileOnly(libs.paper.api)
-}
-
-java {
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
-}
-
-tasks {
-    compileJava {
-        options.encoding = Charsets.UTF_8.name()
-        options.release.set(25)
-    }
-
-    processResources {
-        filteringCharset = Charsets.UTF_8.name()
-        filesMatching("plugin.yml") {
-            expand("projectVersion" to version)
-        }
-    }
-
-    jar {
-        archiveFileName = "MoreVanillaPortals-${fullVersion}.jar"
-    }
+paperPlugin {
+    paper(libs.paper.api)
+    jarName = "MoreVanillaPortals-${project.version}"
 }
